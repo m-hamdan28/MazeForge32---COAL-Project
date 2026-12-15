@@ -1,0 +1,244 @@
+
+[layout]
+  PASS  title bar
+  PASS  subtitle shows size and seed
+  PASS  menu item '1. Generate New Maze'
+  PASS  menu item '2. Solve with BFS'
+  PASS  menu item '3. Solve with DFS'
+  PASS  menu item '4. Compare BFS vs DFS'
+  PASS  menu item '5. Step-by-Step Mode'
+  PASS  menu item '6. View Statistics'
+  PASS  menu item '7. Change Maze Size'
+  PASS  menu item '8. Exit'
+  PASS  optional items 9 and 0 in the menu
+  PASS  prompt 'Enter your choice:'
+  PASS  legend panel
+  PASS  statistics panel
+  PASS  algorithms panel
+  PASS  nothing drawn past column 79
+  PASS  nothing drawn below row 24 (fits 80 x 25)
+  PASS  initial maze: border is solid wall
+  PASS  initial maze: S top-left, E bottom-right
+  PASS  initial maze: fully connected (every open cell reachable from S)
+  PASS  initial maze: BFS from S reaches E
+  PASS  initial maze is unsolved ('.' and '*' absent)
+  PASS  gen time shown (ms)
+
+[generation]
+  PASS  typed seed 12345 generates
+  PASS  info line shows seed 12345
+  PASS  seed 12345: border is solid wall
+  PASS  seed 12345: S top-left, E bottom-right
+  PASS  seed 12345: fully connected (every open cell reachable from S)
+  PASS  seed 12345: BFS from S reaches E
+  PASS  rooms are all open (odd/odd cells)
+  PASS  DFS tree + loops: more open cells than a perfect maze
+  PASS  message reports generation time
+  PASS  Gen Time panel is a number
+  PASS  same seed again -> identical maze (T3)
+  PASS  different seed -> different maze
+  PASS  seed 999: border is solid wall
+  PASS  seed 999: S top-left, E bottom-right
+  PASS  seed 999: fully connected (every open cell reachable from S)
+  PASS  seed 999: BFS from S reaches E
+  PASS  seed 0 accepted
+  PASS  largest 32-bit seed accepted
+  PASS  invalid seed 'abc' rejected, maze unchanged
+  PASS  invalid seed '12x' rejected, maze unchanged
+  PASS  invalid seed '4294967296' rejected, maze unchanged
+  PASS  invalid seed '-5' rejected, maze unchanged
+  PASS  invalid seed '1 2' rejected, maze unchanged
+  PASS  Enter alone = random clock seed
+  PASS  random seed: border is solid wall
+  PASS  random seed: S top-left, E bottom-right
+  PASS  random seed: fully connected (every open cell reachable from S)
+  PASS  random seed: BFS from S reaches E
+  PASS  wrong menu key -> message, no crash
+  PASS  other wrong key rejected
+
+[bfs]
+  PASS  BFS (menu 2) solves
+  PASS  path length equals the oracle's shortest path (T2)
+  PASS  '*' marks steps-1 interior cells (S and E keep their letters)
+  PASS  path is continuous S -> E
+  PASS  Visited Cells = '.' + '*' + S + E
+  PASS  explored cells drawn with '.'
+  PASS  walls untouched
+  PASS  Solving panel says BFS
+  PASS  queue panel is live
+  PASS  solve time shown
+  PASS  message reports steps, cells and ms
+  PASS  solving again gives the same result
+
+[dfs]
+  PASS  DFS (menu 3) solves
+  PASS  DFS path is valid and never shorter than the shortest (T2)
+  PASS  DFS path is continuous
+  PASS  Visited Cells = '.' + '*' + S + E
+  PASS  Solving panel says DFS, stack panel live
+  PASS  message mentions DFS and 'not always the shortest'
+  PASS  seed 1: BFS path (30) <= DFS path (42) (T2)
+  PASS  seed 2: BFS path (26) <= DFS path (26) (T2)
+  PASS  seed 3: BFS path (26) <= DFS path (26) (T2)
+  PASS  seed 42: BFS path (34) <= DFS path (62) (T2)
+  PASS  seed 31337: BFS path (26) <= DFS path (70) (T2)
+  PASS  DFS is longer than BFS on at least one of these mazes (loops work)
+
+[compare]
+  PASS  statistics screen before any run shows dashes
+  PASS  any key returns to the menu screen
+  PASS  compare runs both solvers
+  PASS  comparison table: BFS and DFS visited cells
+  PASS  comparison table: BFS path equals oracle
+  PASS  comparison table: BFS path <= DFS path
+  PASS  comparison table: times shown
+  PASS  verdict text present
+  PASS  visited verdict present
+  PASS  teaching lines present
+  PASS  generation time and carving depth shown
+  PASS  key hint on the screen
+  PASS  back at the menu, maze unchanged and unsolved
+  PASS  View Statistics shows the saved results
+  PASS  statistics screen has no verdict
+  PASS  results are cleared when a new maze is generated
+
+[step]
+  PASS  5 turns step mode on
+  PASS  search waits at the first step
+  PASS  queue panel shows contents in step mode
+  PASS  each Space advances exactly one step
+  PASS  explored cells appear one by one
+  PASS  other keys do not advance the search
+  PASS  Esc stops the search and returns to the menu
+  PASS  maze restored after Esc
+  PASS  panels reset
+  PASS  step-mode DFS runs to the end with Space presses
+  PASS  step-mode result is a valid path
+  PASS  5 turns step mode off again
+
+[esc]
+  PASS  animation is running
+  PASS  Esc stops a running animation
+  PASS  maze restored after the stop
+  PASS  a new search runs normally afterwards
+
+[sizes]
+  PASS  size Small: changed
+  PASS  size Small: 9x15 on the info line
+  PASS  Small maze: border is solid wall
+  PASS  Small maze: S top-left, E bottom-right
+  PASS  Small maze: fully connected (every open cell reachable from S)
+  PASS  Small maze: BFS from S reaches E
+  PASS  Small: maze dimensions on screen
+  PASS  Small: fits the 80 x 25 console
+  PASS  Small: side panels intact
+  PASS  Small: no stale cells left from a previous (larger) maze
+  PASS  Small: BFS equals oracle
+  PASS  Small: DFS valid
+  PASS  size Large: changed
+  PASS  size Large: 15x25 on the info line
+  PASS  Large maze: border is solid wall
+  PASS  Large maze: S top-left, E bottom-right
+  PASS  Large maze: fully connected (every open cell reachable from S)
+  PASS  Large maze: BFS from S reaches E
+  PASS  Large: maze dimensions on screen
+  PASS  Large: fits the 80 x 25 console
+  PASS  Large: side panels intact
+  PASS  Large: no stale cells left from a previous (larger) maze
+  PASS  Large: BFS equals oracle
+  PASS  Large: DFS valid
+  PASS  size Medium: changed
+  PASS  size Medium: 11x21 on the info line
+  PASS  Medium maze: border is solid wall
+  PASS  Medium maze: S top-left, E bottom-right
+  PASS  Medium maze: fully connected (every open cell reachable from S)
+  PASS  Medium maze: BFS from S reaches E
+  PASS  Medium: maze dimensions on screen
+  PASS  Medium: fits the 80 x 25 console
+  PASS  Medium: side panels intact
+  PASS  Medium: no stale cells left from a previous (larger) maze
+  PASS  Medium: BFS equals oracle
+  PASS  Medium: DFS valid
+  PASS  seed kept when the size changes
+  PASS  same seed + same size -> same maze again
+  PASS  invalid size key rejected
+  PASS  Esc cancels the size prompt
+
+[save]
+  PASS  save/load prompt
+  PASS  S saves a file
+  PASS  file is plain text with the documented header
+  PASS  file holds one text line per maze row
+  PASS  file rows equal the maze on screen
+  PASS  only the characters # . S E are used
+  PASS  L loads it
+  PASS  loaded maze identical to the saved one
+  PASS  loaded maze can be solved
+  PASS  Enter alone saves to maze.txt
+  PASS  a solved maze is saved without '*' marks
+  PASS  loading a Small maze while Large is shown switches the size
+  PASS  any other key cancels the save/load prompt
+
+[badfiles]
+  PASS  missing file: error shown
+  PASS  missing file: current maze kept
+  PASS  missing file: program alive
+  PASS  empty file: error shown
+  PASS  empty file: current maze kept
+  PASS  empty file: program alive
+  PASS  bad header: error shown
+  PASS  bad header: current maze kept
+  PASS  bad header: program alive
+  PASS  not a maze at all: error shown
+  PASS  not a maze at all: current maze kept
+  PASS  not a maze at all: program alive
+  PASS  missing seed line: error shown
+  PASS  missing seed line: current maze kept
+  PASS  missing seed line: program alive
+  PASS  unsupported size: error shown
+  PASS  unsupported size: current maze kept
+  PASS  unsupported size: program alive
+  PASS  short row: error shown
+  PASS  short row: current maze kept
+  PASS  short row: program alive
+  PASS  long row: error shown
+  PASS  long row: current maze kept
+  PASS  long row: program alive
+  PASS  too few rows: error shown
+  PASS  too few rows: current maze kept
+  PASS  too few rows: program alive
+  PASS  extra text after the maze: error shown
+  PASS  extra text after the maze: current maze kept
+  PASS  extra text after the maze: program alive
+  PASS  invalid character: error shown
+  PASS  invalid character: current maze kept
+  PASS  invalid character: program alive
+  PASS  open hole in the border: error shown
+  PASS  open hole in the border: current maze kept
+  PASS  open hole in the border: program alive
+  PASS  Start missing: error shown
+  PASS  Start missing: current maze kept
+  PASS  Start missing: program alive
+  PASS  Start in the wrong place: error shown
+  PASS  Start in the wrong place: current maze kept
+  PASS  Start in the wrong place: program alive
+  PASS  LF-only line endings accepted
+
+[play]
+  PASS  play mode starts, '@' on the start cell
+  PASS  shortest length shown
+  PASS  walking into a wall does not move or count
+  PASS  other keys ignored
+  PASS  moves are counted
+  PASS  the cell we left is redrawn
+  PASS  reaching E reports the move count and the shortest path
+  PASS  perfect play is recognised
+  PASS  any key ends play mode
+  PASS  Esc quits play mode
+  PASS  maze intact after play
+
+[exit]
+  PASS  8 exits
+  PASS  process has ended
+
+==== 218/218 checks passed in 277s ====
